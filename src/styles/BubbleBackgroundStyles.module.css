@@ -1,0 +1,162 @@
+.gradientBg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    #FED5D9 0%,
+    #FED5D9 100%
+  );
+  z-index: 0;
+  overflow: hidden;
+  border-bottom-left-radius: 100px;
+  height: 1024px;
+}
+
+.svg {
+  position: fixed;
+  width: 0;
+  height: 0;
+}
+
+.gradientsContainer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  filter: url(#goo) blur(65px);
+}
+
+.g1,
+.g2,
+.g3,
+.g4,
+.g5,
+.g6,
+.g7 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  background: radial-gradient(
+    circle,
+    rgba(249, 241, 239, 0.9) 0%,
+    rgba(249, 241, 239, 0.6) 35%,
+    rgba(249, 241, 239, 0.25) 55%,
+    transparent 75%
+  );
+}
+
+.g1 {
+  width: 70%;
+  height: 70%;
+  transform-origin: calc(50% - 300px) calc(50% - 200px);
+  animation: moveVertical 38s ease-in-out infinite;
+}
+
+.g2 {
+  width: 55%;
+  height: 55%;
+  transform-origin: calc(50% + 420px) calc(50% - 120px);
+  animation: moveInCircle 28s linear infinite;
+}
+
+.g3 {
+  width: 65%;
+  height: 65%;
+  transform-origin: calc(50% - 520px) calc(50% + 320px);
+  animation: moveInCircle 55s ease infinite;
+}
+
+.g4 {
+  width: 50%;
+  height: 50%;
+  transform-origin: calc(50% + 260px) calc(50% + 260px);
+  animation: moveHorizontal 45s ease-in-out infinite;
+}
+
+.g5 {
+  width: 90%;
+  height: 90%;
+  transform-origin: calc(50% - 720px) calc(50% + 120px);
+  animation: moveInCircle 75s linear infinite;
+}
+
+.g6 {
+  width: 55%;
+  height: 55%;
+  top: 30%;
+  transform-origin: calc(50% - 400px) calc(50%);
+  animation: moveToLeft 42s linear infinite;
+}
+
+.g7 {
+  width: 70%;
+  height: 70%;
+  top: 70%;
+  transform-origin: calc(50% - 500px) calc(50% + 100px);
+  animation: moveToLeft 60s linear infinite;
+}
+
+.cursorBubble {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 80vmin;
+  height: 80vmin;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.6s ease-out;
+
+  background: radial-gradient(
+    circle,
+    rgba(255, 235, 237, 0.9) 0%,
+    rgba(255, 235, 237, 0.6) 25%,
+    rgba(255, 235, 237, 0.35) 50%,
+    transparent 75%
+  );
+
+  filter: blur(22px);
+  
+  box-shadow:
+    0 0 80px rgba(235, 155, 180, 0.5),
+    0 0 160px rgba(235, 155, 180, 0.25),
+    inset 0 0 40px rgba(255, 255, 255, 0.2);
+}
+
+.cursorBubble.visible {
+  opacity: 1;
+}
+
+@keyframes moveInCircle {
+  0% { transform: rotate(0deg) translate(-50%, -50%); }
+  50% { transform: rotate(180deg) translate(-50%, -50%); }
+  100% { transform: rotate(360deg) translate(-50%, -50%); }
+}
+
+@keyframes moveVertical {
+  0% { transform: translate(-50%, -65%); }
+  50% { transform: translate(-50%, 65%); }
+  100% { transform: translate(-50%, -65%); }
+}
+
+@keyframes moveHorizontal {
+  0% { transform: translate(-65%, -50%); }
+  50% { transform: translate(65%, -50%); }
+  100% { transform: translate(-65%, -50%); }
+}
+
+@keyframes moveToLeft {
+  0% { transform: translate(-50%, -50%) translateX(0); }
+  50% { transform: translate(-50%, -50%) translateX(-300px); }
+  100% { transform: translate(-50%, -50%) translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce),
+(max-width: 768px) {
+  .cursorBubble {
+    display: none;
+  }
+}

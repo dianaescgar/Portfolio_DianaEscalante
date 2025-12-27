@@ -1,0 +1,76 @@
+@font-face {
+    font-family: "JetBrainsMono";
+    src: url("../fonts/JetBrainsMono-VariableFont_wght.ttf") format("truetype-variations");
+}
+
+.container {
+    width: 100%;
+    height: 4.9375rem;
+    border-radius: 3.125rem;
+    border: 1px solid #BA324E;
+    background: rgba(255, 255, 255, 0.47);
+    box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(2px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2.5rem 0 4.62rem;
+    margin: 0 auto;
+}
+
+.navItem {
+    display: flex;
+    gap: 4.38rem;
+    align-items: center;
+    justify-content: left;
+    font-family: "JetBrainsMono";
+    color: #161515;
+    font-size: 1.5625rem;
+    font-style: normal;
+    font-weight: 400;
+    flex-wrap: wrap;
+}
+
+.navItem a {
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+    transition: color 0.2s ease;
+}
+
+.navItem a:hover {
+  color: #9B646F;
+}
+
+.navItem a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background-color: #9B646F;
+    transition: width 0.3s ease;
+}
+
+.navItem a:hover::after {
+    color: #9B646F;
+    width: 100%;
+}
+
+.contactItem {
+    display: flex;
+    gap: 1.56rem;
+    align-items: center;
+    justify-content: left;
+    flex-wrap: wrap;
+}
+
+.icon {
+  color: #161515;
+  transition: color 0.2s ease;
+}
+
+.icon:hover {
+  color: #9B646F;
+}
